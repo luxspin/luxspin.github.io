@@ -533,57 +533,6 @@
             </div>
           </div>
 
-          <div class="estimator" aria-live="polite">
-            <h3>IX Coins 累積試算 — 你一個月大概能攢多少？</h3>
-            <p style="color:var(--muted);margin:0;font-size:.94rem;">用你每天交易幾手黃金來估估看。免費轉盤以近期實際紀錄平均基礎獎勵約 83 枚估算（獎格 25–300，官方未公開機率），每月以 30 天計；100k 轉盤以近期平均約 60 枚、1M 轉盤以約 590 枚估算，交易日以 22 天計。黃金以約 3,650 美元／盎司估算，1 手約 365 枚；未計一次性任務與連續達標里程碑，不是官方保證數字。</p>
-            <div class="estimator-grid">
-              <div>
-                <div class="field">
-                  <label for="est-vol">你平均每天交易幾手黃金（XAUUSD）</label>
-                  <select id="est-vol">
-                    <option value="0" selected>幾乎不交易，只轉免費轉盤</option>
-                    <option value="0.1">約 0.1 手／天</option>
-                    <option value="0.3">約 0.3 手／天（約達 10 萬美元門檻）</option>
-                    <option value="1">約 1 手／天</option>
-                    <option value="2.8">約 2.8 手／天（約達 100 萬美元門檻）</option>
-                    <option value="5">約 5 手／天</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="est-streak">你的連續轉盤天數（加成倍數）</label>
-                  <select id="est-streak">
-                    <option value="1" selected>剛開始 · 1 倍</option>
-                    <option value="2">連續 10 天以上 · 2 倍</option>
-                    <option value="3">連續 30 天以上 · 3 倍</option>
-                    <option value="4">連續 90 天以上 · 4 倍</option>
-                  </select>
-                </div>
-                <div class="field" style="margin-bottom:0;">
-                  <label for="est-level">會員等級加成（套用在交易累積上）</label>
-                  <select id="est-level">
-                    <option value="0" selected>Bronze · +0%</option>
-                    <option value="5">Silver · +5%</option>
-                    <option value="10">Gold · +10%</option>
-                    <option value="15">Platinum · +15%</option>
-                    <option value="20">Diamond · +20%</option>
-                    <option value="25">VIP · +25%</option>
-                  </select>
-                </div>
-              </div>
-              <div class="est-out">
-                <span style="color:var(--muted);font-weight:700;font-size:.9rem;">預估每月累積</span>
-                <div class="big num"><span id="est-total">0</span> <small>IX Coins／月</small></div>
-                <dl style="margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:.92rem;">
-                  <dt style="color:var(--muted);">其中轉盤約</dt><dd class="num" id="est-spin" style="margin:0;font-weight:700;text-align:right;">—</dd>
-                  <dt style="color:var(--muted);">其中交易約</dt><dd class="num" id="est-trade" style="margin:0;font-weight:700;text-align:right;">—</dd>
-                </dl>
-                <div class="est-bar" aria-hidden="true"><i id="est-bar"></i></div>
-                <p id="est-goal">—</p>
-                <p style="margin-top:8px;">想靠這個速度累積，前提是交易照你原本的計畫走。不要為了湊 Coins 或轉盤門檻硬做單、放大倉位 — 虧一次可能比獎勵還貴。</p>
-              </div>
-            </div>
-          </div>
-
           <div class="boost">
             <h3 style="margin-top:26px;">三條累積路線，福利差多少？</h3>
             <div class="boost-grid">
@@ -679,7 +628,7 @@
               <h3>忠誠計畫與每日幸運轉盤（本頁主打）</h3>
               <p>交易累積 IX Coins，可在 Rewards Store 依會員等級兌換 AirPods、Apple Watch、iPhone、iPad 與 MacBook 等獎勵；每天還有一次免費轉盤，連續轉盤有加成，越連續賺越多。每日任務、連續路線圖和累積試算都整理在專區裡。</p>
               <ul>
-                <li><a href="#wheel-tasks" style="color:var(--gold);font-weight:700;">去看轉盤任務與試算 →</a></li>
+                <li><a href="#wheel-tasks" style="color:var(--gold);font-weight:700;">去看轉盤任務與累積路線 →</a></li>
                 <li><a href="#missions" style="color:var(--gold);font-weight:700;">看忠誠計畫任務中心（完成任務也拿 Coins）→</a></li>
                 <li><a href="#loyalty" style="color:var(--gold);font-weight:700;">看獎勵清單與誠實提醒 →</a></li>
               </ul>
@@ -1146,45 +1095,6 @@
               demoBtn.disabled = false;
             }, 3300);
           });
-        }
-
-        /* IX Coins estimator */
-        var estVol = document.getElementById("est-vol");
-        var estStreak = document.getElementById("est-streak");
-        var estLevel = document.getElementById("est-level");
-        var estTotal = document.getElementById("est-total");
-        var estSpin = document.getElementById("est-spin");
-        var estTrade = document.getElementById("est-trade");
-        var estBar = document.getElementById("est-bar");
-        var estGoal = document.getElementById("est-goal");
-        function estCalc() {
-          if (!estVol) return;
-          var lots = parseFloat(estVol.value) || 0;
-          var mult = parseFloat(estStreak.value) || 1;
-          var bonus = parseFloat(estLevel.value) || 0;
-          /* 1 lot gold = 100 oz; at ~$3,650/oz that is ~$365k notional, ~365 coins/day per lot.
-             Free wheel uses ~83 base coins from recent actual records; extra wheels are estimates. */
-          var extraWheelMonthly = (lots * 365000 >= 100000 ? 60 * 22 : 0) + (lots * 365000 >= 1000000 ? 590 * 22 : 0);
-          var spinMonthly = Math.round(83 * mult * 30 + extraWheelMonthly);
-          var tradeMonthly = Math.round(lots * 365 * 22 * (1 + bonus / 100));
-          var total = spinMonthly + tradeMonthly;
-          estTotal.textContent = total.toLocaleString("en-US");
-          estSpin.textContent = spinMonthly.toLocaleString("en-US") + " 枚";
-          estTrade.textContent = tradeMonthly.toLocaleString("en-US") + " 枚";
-          var pct = Math.min(100, Math.round(total / 42857 * 100));
-          estBar.style.width = Math.max(4, pct) + "%";
-          if (total > 0) {
-            var months = Math.ceil(42857 / total);
-            estGoal.textContent = "以這個速度，約 " + months + " 個月可累積到 42,857 積分（AirPods 5 的兌換門檻，實際所需積分與資格以 Rewards Store 為準）。本月進度約相當於目標的 " + pct + "%。";
-          } else {
-            estGoal.textContent = "先從每天轉盤開始累積吧。";
-          }
-        }
-        if (estVol) {
-          estVol.addEventListener("change", estCalc);
-          estStreak.addEventListener("change", estCalc);
-          estLevel.addEventListener("change", estCalc);
-          estCalc();
         }
 
         /* hero goal planner */
