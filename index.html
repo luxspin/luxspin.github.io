@@ -285,6 +285,12 @@
       .reward .ric svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
       .reward b { display: block; font-size: .95rem; line-height: 1.4; }
       .reward span { font-size: .8rem; color: var(--muted); }
+      .reward-tier { margin-top: 18px; }
+      .reward-tier:first-of-type { margin-top: 4px; }
+      .reward-tier h4 { margin: 0 0 6px; font-size: .92rem; letter-spacing: .04em; }
+      .reward-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
+      .reward-row:last-child { border-bottom: 0; }
+      .reward-row b { white-space: nowrap; font-variant-numeric: tabular-nums; }
       .honest { border: 1px solid #d9a72e; background: color-mix(in srgb, var(--gold) 9%, var(--surface)); border-radius: var(--radius); padding: 22px 26px; }
       .honest h3 { margin: 0 0 8px; font-size: 1.05rem; }
       .honest p { margin: 0; color: var(--muted); font-size: .94rem; }
@@ -409,9 +415,36 @@
               <div class="field">
                 <label for="gp-reward">我想換的獎勵</label>
                 <select id="gp-reward">
-                  <option value="10714" selected>AirPods 4 · 約 10,714 枚</option>
-                  <option value="70850">iPhone 17 · 約 70,850 枚</option>
-                  <option value="97214">MacBook Air M4 · 約 97,214 枚</option>
+                  <optgroup label="青銅等級 BRONZE">
+                    <option value="42857" selected>AirPods 5 · 42,857 積分</option>
+                    <option value="80357">AirPods Pro 3 · 80,357 積分</option>
+                    <option value="85714">彭博數字訂閱（12個月） · 85,714 積分</option>
+                    <option value="92143">Apple Watch SE 3 · 92,143 積分</option>
+                    <option value="145714">Apple Watch Series 12（黑色） · 145,714 積分</option>
+                    <option value="153214">AirPods Max · 153,214 積分</option>
+                    <option value="153214">iPad（2025） · 153,214 積分</option>
+                    <option value="267857">Apple Watch Ultra 3 · 267,857 積分</option>
+                  </optgroup>
+                  <optgroup label="白銀等級 SILVER">
+                    <option value="246429">Apple iPad Air · 246,429 積分</option>
+                  </optgroup>
+                  <optgroup label="黃金等級 GOLD">
+                    <option value="278571">iPhone 17 · 278,571 積分</option>
+                    <option value="353571">iPhone Air · 353,571 積分</option>
+                    <option value="396429">MacBook Air M5（13英寸） · 396,429 積分</option>
+                  </optgroup>
+                  <optgroup label="鉑金等級 PLATINUM">
+                    <option value="428571">iPhone 18 Pro · 428,571 積分</option>
+                    <option value="439286">Apple iPad Pro M5 · 439,286 積分</option>
+                  </optgroup>
+                  <optgroup label="鑽石等級 DIAMOND">
+                    <option value="482143">iPhone 18 Pro Max · 482,143 積分</option>
+                    <option value="482143">MacBook Air M5（15英寸） · 482,143 積分</option>
+                    <option value="503571">iMac（24英寸） · 503,571 積分</option>
+                  </optgroup>
+                  <optgroup label="VIP等級 VIP">
+                    <option value="642857">MacBook Pro M5（14英寸） · 642,857 積分</option>
+                  </optgroup>
                 </select>
               </div>
               <div class="field">
@@ -435,7 +468,7 @@
               </div>
             </div>
             <div class="gp-out" id="gp-out">—</div>
-            <p class="gp-note">換算方式：黃金 1 手 = 100 盎司，以金價約 3,850 美元／盎司估算，1 手名目價值約 38.5 萬美元、約累積 385 枚 Coins（官方累積基準：每 10 萬美元名目交易量約 100 枚）；當日交易達 10 萬美元（約 0.26 手黃金）可多轉 1 次盤。金價會浮動，獎勵所需 Coins 為第三方整理數字，實際以 INFINOX 客戶專區 Rewards Store 顯示為準；以上為估算，不是保證達標時間。</p>
+            <p class="gp-note">換算方式：黃金 1 手 = 100 盎司，以金價約 3,850 美元／盎司估算，1 手名目價值約 38.5 萬美元、約累積 385 枚 Coins（官方累積基準：每 10 萬美元名目交易量約 100 枚）；當日交易達 10 萬美元（約 0.26 手黃金）可多轉 1 次盤。金價會浮動，獎勵所需積分依 INFINOX 台灣地區忠誠計畫最新圖示整理，實際兌換資格與所需積分以 INFINOX 客戶專區 Rewards Store 顯示為準；以上為估算，不是保證達標時間。</p>
           </div>
         </div>
       </div>
@@ -469,7 +502,7 @@
                 </div>
                 <div class="demo-result" id="demo-result" aria-live="polite">按下面按鈕，試轉一次看看</div>
                 <div class="demo-total">示範累積：<b class="num" id="demo-total">0</b> 枚 · 已試轉 <span class="num" id="demo-count">0</span> 次</div>
-                <div class="demo-goal" id="demo-goal">目標：AirPods 4 約需 <b>10,714</b> 枚 — 先試轉幾次，感受一下累積速度</div>
+                <div class="demo-goal" id="demo-goal">目標：AirPods 5 需 <b>42,857</b> 積分 — 先試轉幾次，感受一下累積速度</div>
                 <button class="btn btn-gold" type="button" id="demo-spin">試轉一次（示範）</button>
                 <p class="demo-note">這是本頁的互動示範，轉到的數字不是真的 IX Coins。真正的轉盤在 INFINOX 客戶專區，開戶登入後每天免費轉 1 次。</p>
               </div>
@@ -482,7 +515,7 @@
                   <li><span class="task-num">3</span><div><b>當日交易約 0.26 手黃金，多轉一次</b><p>當日名目交易量達 10 萬美元就多一次轉盤 — 換成黃金，以金價約 3,850 美元估算約是 0.26 手；達 100 萬美元約是 2.6 手（依金價浮動）。本來就有在交易的日子，順手達標最划算。</p></div><div class="task-coin"><b>+1 次</b><span>額外轉盤</span></div></li>
                   <li><span class="task-num">4</span><div><b>照交易計畫交易，自動累積 Coins</b><p>每交易 1 手黃金（100 盎司）約累積 300–400 枚 Coins／Points（名目價值 = 手數 × 100 × 當時金價，依金價浮動），不用額外操作，交易完就入帳。</p></div><div class="task-coin"><b class="num">約 300–400 枚</b><span>每 1 手黃金</span></div></li>
                   <li><span class="task-num">5</span><div><b>提升會員等級，吃等級加成</b><p>累積 IX Points 升級後，交易賺 Coins 有額外加成，最高多 +50%，量越大差越多。</p></div><div class="task-coin"><b class="num">最高 +50%</b><span>交易累積</span></div></li>
-                  <li><span class="task-num">6</span><div><b>定期去 Rewards Store 看目標進度</b><p>先選好想換的獎勵（AirPods、Galaxy Watch、iPhone…），盯著還差多少，累積更有方向。</p></div><div class="task-coin"><b>設定目標</b><span>別亂花 Coins</span></div></li>
+                  <li><span class="task-num">6</span><div><b>定期去 Rewards Store 看目標進度</b><p>先選好想換的獎勵（AirPods、Apple Watch、iPhone…），盯著還差多少，累積更有方向。</p></div><div class="task-coin"><b>設定目標</b><span>別亂花 Coins</span></div></li>
                 </ol>
               </div>
             </div>
@@ -553,7 +586,7 @@
             <div class="boost-grid">
               <div class="boost-card"><b>1 · 連續比金額更重要（前期）</b><p>剛開始交易量不大時，4 倍加成對轉盤的放大效果最明顯。先把每天登入轉盤養成習慣，倍數養起來再說。</p></div>
               <div class="boost-card"><b>2 · 交易日順手達標 0.26 手</b><p>有在交易的日子，如果黃金手數接近 0.26 手（約 10 萬美元名目量，依金價浮動），達標就多一次轉盤，等於那天的轉盤收益直接翻倍（再乘上連續加成）。</p></div>
-              <div class="boost-card"><b>3 · 先定目標，再累積</b><p>AirPods 4 約需 10,714 枚、iPhone 17 約 70,850 枚、MacBook Air M4 約 97,214 枚（第三方整理數字）。先在 Rewards Store 選定目標、看清所需 Coins，才知道自己大概要累積多久。</p></div>
+              <div class="boost-card"><b>3 · 先定目標，再累積</b><p>AirPods 5 需 42,857 積分、iPhone 17 需 278,571 積分、MacBook Air M5（13英寸）需 396,429 積分。先在 Rewards Store 選定目標、看清所需 Coins，才知道自己大概要累積多久。</p></div>
             </div>
             <div style="text-align:center;margin-top:22px;">
               <a class="btn btn-gold" href="https://myaccount.infinox.com/links/go/9934723">開戶，今天就開始累積連續天數 →</a>
@@ -641,7 +674,7 @@
             <article class="card wide">
               <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5c-1.8 0-3 1-3 2.3 0 3 6 1.7 6 4.4 0 1.3-1.2 2.3-3 2.3-1.5 0-2.7-.7-3-1.7M12 5.8v1.7M12 16.5v1.7"/></svg></div>
               <h3>忠誠計畫與每日幸運轉盤（本頁主打）</h3>
-              <p>交易累積 IX Coins，可在 Rewards Store 兌換 iPhone 17、MacBook Air M4、AirPods 4 等獎勵；每天還有一次免費轉盤，連續轉盤有加成，越連續賺越多。每日任務、連續路線圖和累積試算都整理在專區裡。</p>
+              <p>交易累積 IX Coins，可在 Rewards Store 依會員等級兌換 AirPods、Apple Watch、iPhone、iPad 與 MacBook 等獎勵；每天還有一次免費轉盤，連續轉盤有加成，越連續賺越多。每日任務、連續路線圖和累積試算都整理在專區裡。</p>
               <ul>
                 <li><a href="#wheel-tasks" style="color:var(--gold);font-weight:700;">去看轉盤任務與試算 →</a></li>
                 <li><a href="#missions" style="color:var(--gold);font-weight:700;">看忠誠計畫任務中心（完成任務也拿 Coins）→</a></li>
@@ -776,20 +809,49 @@
             </div>
             <div class="card">
               <h3>Rewards Store 可以換什麼</h3>
-              <p style="margin-bottom:14px;">官方獎勵商店目前列出的品項包括：</p>
-              <div class="rewards">
-                <div class="reward"><div class="ric"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></div><b>iPhone 17</b><span>約 70,850 枚 IX Coins</span></div>
-                <div class="reward"><div class="ric"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="9.5" rx="1"/><path d="M3 19h18l-1.8-4.5H4.8z"/></svg></div><b>MacBook Air M4</b><span>約 97,214 枚 IX Coins</span></div>
-                <div class="reward"><div class="ric"><svg viewBox="0 0 24 24"><path d="M7 4a2.5 2.5 0 0 1 2.5 2.5V13a3 3 0 1 1-3-3c.6 0 1.2.2 1.6.5M17 4a2.5 2.5 0 0 0-2.5 2.5V13a3 3 0 1 0 3-3c-.6 0-1.2.2-1.6.5"/></svg></div><b>AirPods 4</b><span>約 10,714 枚 IX Coins</span></div>
-                <div class="reward"><div class="ric"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M9.5 2.5h5l.8 4H8.7zM9.5 21.5h5l.8-4H8.7z"/></svg></div><b>Galaxy Watch 8</b><span>所需 Coins 以商店為準</span></div>
-                <div class="reward"><div class="ric"><svg viewBox="0 0 24 24"><path d="M4 10c2-1 3.5 1 5.5 0S13 11 15 10s3.5 1 5 0M4 15c2-1 3.5 1 5.5 0S13 16 15 15s3.5 1 5 0M12 3v3"/></svg></div><b>Dyson Airwrap</b><span>所需 Coins 以商店為準</span></div>
+              <p style="margin-bottom:14px;">依 INFINOX 台灣地區忠誠計畫最新圖示，獎勵依會員等級列示如下：</p>
+              <div class="reward-tier">
+                <h4>青銅等級 BRONZE</h4>
+                <div class="reward-row"><span>AirPods 5</span><b>42,857 積分</b></div>
+                <div class="reward-row"><span>AirPods Pro 3</span><b>80,357 積分</b></div>
+                <div class="reward-row"><span>彭博數字訂閱（12個月）</span><b>85,714 積分</b></div>
+                <div class="reward-row"><span>Apple Watch SE 3</span><b>92,143 積分</b></div>
+                <div class="reward-row"><span>Apple Watch Series 12（黑色）</span><b>145,714 積分</b></div>
+                <div class="reward-row"><span>AirPods Max</span><b>153,214 積分</b></div>
+                <div class="reward-row"><span>iPad（2025）</span><b>153,214 積分</b></div>
+                <div class="reward-row"><span>Apple Watch Ultra 3</span><b>267,857 積分</b></div>
               </div>
-              <p class="fineprint" style="margin-top:12px;">所需 Coins 為第三方整理數字（INFINOX 官方頁面未公開標示），實際以你帳戶內 Rewards Store 顯示為準。<a href="https://infinox.com/global/en/infinox-loyalty-program" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">看 INFINOX 官方忠誠計畫頁 →</a></p>
+              <div class="reward-tier">
+                <h4>白銀等級 SILVER</h4>
+                <div class="reward-row"><span>Apple iPad Air</span><b>246,429 積分</b></div>
+              </div>
+              <div class="reward-tier">
+                <h4>黃金等級 GOLD</h4>
+                <div class="reward-row"><span>iPhone 17</span><b>278,571 積分</b></div>
+                <div class="reward-row"><span>iPhone Air</span><b>353,571 積分</b></div>
+                <div class="reward-row"><span>MacBook Air M5（13英寸）</span><b>396,429 積分</b></div>
+              </div>
+              <div class="reward-tier">
+                <h4>鉑金等級 PLATINUM</h4>
+                <div class="reward-row"><span>iPhone 18 Pro</span><b>428,571 積分</b></div>
+                <div class="reward-row"><span>Apple iPad Pro M5</span><b>439,286 積分</b></div>
+              </div>
+              <div class="reward-tier">
+                <h4>鑽石等級 DIAMOND</h4>
+                <div class="reward-row"><span>iPhone 18 Pro Max</span><b>482,143 積分</b></div>
+                <div class="reward-row"><span>MacBook Air M5（15英寸）</span><b>482,143 積分</b></div>
+                <div class="reward-row"><span>iMac（24英寸）</span><b>503,571 積分</b></div>
+              </div>
+              <div class="reward-tier">
+                <h4>VIP等級 VIP</h4>
+                <div class="reward-row"><span>MacBook Pro M5（14英寸）</span><b>642,857 積分</b></div>
+              </div>
+              <p class="fineprint" style="margin-top:12px;">以上積分依 INFINOX 台灣地區忠誠計畫最新圖示整理；兌換還須符合對應會員等級與活動條款，實際品項、所需積分與資格以你帳戶內 Rewards Store 顯示為準。<a href="https://infinox.com/global/en/infinox-loyalty-program" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">看 INFINOX 官方忠誠計畫頁 →</a></p>
             </div>
           </div>
           <div class="honest">
             <h3>先講實話：獎勵是「順便賺」，不是「免費送」</h3>
-            <p>這些 3C 不是登入就送，是靠交易量一點一點累積 IX Coins 換來的，而且門檻不低 — AirPods 4 約需 10,714 枚、iPhone 17 約 70,850 枚、MacBook Air M4 約 97,214 枚（第三方整理數字，實際以 Rewards Store 為準）。轉盤每天免費轉是真的，但每次 10–100 枚，靠轉盤慢慢累積需要很長的時間。</p>
+            <p>這些 3C 不是登入就送，是靠交易量一點一點累積 IX Coins 換來的，而且門檻不低 — AirPods 5 需 42,857 積分、iPhone 17 需 278,571 積分、MacBook Air M5（13英寸）需 396,429 積分，而且還要達到對應會員等級。轉盤每天免費轉是真的，但每次 10–100 枚，靠轉盤慢慢累積需要很長的時間。</p>
             <p>所以正確的心態是：照你原本的交易計畫交易，Coins 當作額外回饋；<b>絕對不要為了湊兌換門檻而放大交易量或硬做單</b> — 一次失控的虧損，可能比獎勵本身貴很多。獎勵品項、兌換所需 Coins 與參加資格，依 INFINOX 官方條款與你所在地區而異，一切以官方現行公告為準。</p>
           </div>
           <div style="text-align:center;margin-top:26px;">
@@ -913,7 +975,7 @@
             </details>
             <details>
               <summary>IX Coins 和幸運轉盤怎麼運作？怎麼累積最快？</summary>
-              <p>每天登入有一次免費轉盤機會，每次可得 10–100 枚 IX Coins；連續轉盤有加成（連續 10 天 2 倍、30 天 3 倍、90 天 4 倍，週六日不計入連續天數），當天交易量達 10 萬美元可再多轉一次 — 換成黃金約是 0.26 手（100 萬美元約 2.6 手，依金價浮動）。交易本身也會累積 IX Coins 與 IX Points：官方基準是每 10 萬美元名目交易量約 100 枚，換成黃金約每 1 手 300–400 枚。會員等級最高再 +50%。累積最快的做法就是本頁轉盤專區的任務清單：每天轉盤不漏、連續不斷、交易日順手達標。Coins 可在 Rewards Store 兌換獎勵，門檻不低（AirPods 4 約需 10,714 枚、iPhone 17 約 70,850 枚，第三方整理數字，實際以官方公告為準），也不要為了湊 Coins 硬做單。</p>
+              <p>每天登入有一次免費轉盤機會，每次可得 10–100 枚 IX Coins；連續轉盤有加成（連續 10 天 2 倍、30 天 3 倍、90 天 4 倍，週六日不計入連續天數），當天交易量達 10 萬美元可再多轉一次 — 換成黃金約是 0.26 手（100 萬美元約 2.6 手，依金價浮動）。交易本身也會累積 IX Coins 與 IX Points：官方基準是每 10 萬美元名目交易量約 100 枚，換成黃金約每 1 手 300–400 枚。會員等級最高再 +50%。累積最快的做法就是本頁轉盤專區的任務清單：每天轉盤不漏、連續不斷、交易日順手達標。Coins 可在 Rewards Store 兌換獎勵，門檻不低（AirPods 5 需 42,857 積分、iPhone 17 需 278,571 積分，並須符合對應會員等級，實際以官方公告與 Rewards Store 為準），也不要為了湊 Coins 硬做單。</p>
             </details>
             <details>
               <summary>忠誠計畫的任務在哪裡做？完成真的有 IX Coin 嗎？</summary>
@@ -1074,8 +1136,8 @@
               demoCountEl.textContent = demoCount;
               demoResult.textContent = "示範轉到 " + value + " 枚 IX Coins！";
               if (demoGoalEl) {
-                var remain = Math.max(0, 10714 - demoTotal);
-                demoGoalEl.innerHTML = "距離 AirPods 4（約 10,714 枚）還差 <b>" + remain.toLocaleString("en-US") + "</b> 枚 — 真實帳戶靠每天轉盤＋交易慢慢補上";
+                var remain = Math.max(0, 42857 - demoTotal);
+                demoGoalEl.innerHTML = "距離 AirPods 5（42,857 積分）還差 <b>" + remain.toLocaleString("en-US") + "</b> 枚 — 真實帳戶靠每天轉盤＋交易慢慢補上";
               }
               demoSpinning = false;
               demoBtn.disabled = false;
@@ -1105,11 +1167,11 @@
           estTotal.textContent = total.toLocaleString("en-US");
           estSpin.textContent = spinMonthly.toLocaleString("en-US") + " 枚";
           estTrade.textContent = tradeMonthly.toLocaleString("en-US") + " 枚";
-          var pct = Math.min(100, Math.round(total / 10714 * 100));
+          var pct = Math.min(100, Math.round(total / 42857 * 100));
           estBar.style.width = Math.max(4, pct) + "%";
           if (total > 0) {
-            var months = Math.ceil(10714 / total);
-            estGoal.textContent = "以這個速度，約 " + months + " 個月可累積到 10,714 枚（AirPods 4 的參考門檻，第三方整理數字，實際所需 Coins 以 Rewards Store 為準）。本月進度約相當於目標的 " + pct + "%。";
+            var months = Math.ceil(42857 / total);
+            estGoal.textContent = "以這個速度，約 " + months + " 個月可累積到 42,857 積分（AirPods 5 的兌換門檻，實際所需積分與資格以 Rewards Store 為準）。本月進度約相當於目標的 " + pct + "%。";
           } else {
             estGoal.textContent = "先從每天轉盤開始累積吧。";
           }
@@ -1128,7 +1190,7 @@
         var gpOut = document.getElementById("gp-out");
         function gpCalc() {
           if (!gpReward || !gpOut) return;
-          var target = parseFloat(gpReward.value) || 10714;
+          var target = parseFloat(gpReward.value) || 42857;
           var rewardName = gpReward.options[gpReward.selectedIndex].text.split(" · ")[0];
           var lots = parseFloat(gpLots.value) || 0;
           var mult = parseFloat(gpStreak.value) || 1;
